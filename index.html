@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text to Speech - Đọc văn bản tiếng Việt</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔊 Text to Speech - Đọc văn bản tiếng Việt</h1>
+        </header>
+
+        <main>
+            <div class="input-section">
+                <label for="textInput">Nhập hoặc dán văn bản tiếng Việt:</label>
+                <textarea 
+                    id="textInput" 
+                    placeholder="Nhập văn bản tiếng Việt vào đây..."
+                    rows="10"
+                ></textarea>
+            </div>
+
+            <div class="controls-section">
+                <div class="voice-selection">
+                    <label for="voiceSelect">Chọn giọng đọc:</label>
+                    <select id="voiceSelect">
+                        <option value="">Đang tải giọng đọc...</option>
+                    </select>
+                    <div id="voiceWarning" class="warning hidden">
+                        ⚠️ Không tìm thấy giọng đọc tiếng Việt. Vui lòng cài đặt giọng đọc tiếng Việt trên thiết bị.
+                    </div>
+                </div>
+
+                <div class="speed-control">
+                    <label for="speedRange">Tốc độ đọc: <span id="speedValue">1.5</span>x</label>
+                    <input 
+                        type="range" 
+                        id="speedRange" 
+                        min="0.5" 
+                        max="2.0" 
+                        step="0.1" 
+                        value="1.5"
+                    >
+                </div>
+
+                <div class="playback-controls">
+                    <button id="playBtn" class="btn btn-primary">
+                        <span class="btn-icon">▶️</span>
+                        <span class="btn-text">Đọc văn bản</span>
+                    </button>
+                    <button id="pauseBtn" class="btn btn-secondary" disabled>
+                        <span class="btn-icon">⏸️</span>
+                        <span class="btn-text">Tạm dừng</span>
+                    </button>
+                    <button id="resumeBtn" class="btn btn-secondary" disabled>
+                        <span class="btn-icon">▶️</span>
+                        <span class="btn-text">Tiếp tục</span>
+                    </button>
+                    <button id="stopBtn" class="btn btn-danger" disabled>
+                        <span class="btn-icon">⏹️</span>
+                        <span class="btn-text">Dừng lại</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="status-section">
+                <div id="status" class="status">Sẵn sàng đọc văn bản</div>
+                <div id="progress" class="progress hidden">
+                    <div class="progress-bar">
+                        <div id="progressFill" class="progress-fill"></div>
+                    </div>
+                    <span id="progressText">0%</span>
+                </div>
+            </div>
+
+            <div class="text-display">
+                <h3>Văn bản đang đọc: <span class="tooltip">💡 Click vào bất kỳ câu nào để đọc từ đó</span></h3>
+                <div id="textDisplay" class="text-content"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html> 
